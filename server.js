@@ -6,7 +6,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Static files serve karein (index.html yahan se milega)
+// Static files serve karein (index.html, success.html yahan se milenge)
 app.use(express.static(__dirname));
 
 // Root par index.html bhejein
@@ -54,7 +54,7 @@ app.post('/api/silkpay-webhook', (req, res) => {
 
 // Payment success page
 app.get('/payment-success', (req, res) => {
-  res.send('<h2>Payment Successful! Membership Activated.</h2>');
+  res.sendFile(path.join(__dirname, 'success.html'));
 });
 
 const PORT = process.env.PORT || 10000;
