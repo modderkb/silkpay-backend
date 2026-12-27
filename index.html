@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>X TRADER AI - Payment Gateway</title>
+  <script>
+    // Page load hote hi check karein: agar payment ho chuka hai to seedha Netlify par bhej dein
+    if (localStorage.getItem('paymentDone') === 'true') {
+      window.location.replace('https://serverhtml.netlify.app/');
+    }
+  </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@300;400;600&display=swap');
 
@@ -117,7 +123,6 @@
 </div>
 
 <script>
-  // Same domain par backend hai, isliye empty
   const BACKEND_URL = '';
 
   const payBtn = document.getElementById('payBtn');
