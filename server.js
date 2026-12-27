@@ -7,10 +7,12 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(__dirname));
 
+// Root par index.html bhejein
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
+// Order create karne ka endpoint
 app.post('/api/create-order', async (req, res) => {
   try {
     const merchantOrderNo = 'ORD-' + Date.now();
@@ -26,7 +28,7 @@ app.post('/api/create-order', async (req, res) => {
         amount: '499.00',
         currency: 'INR',
         notifyUrl: process.env.BACKEND_URL + '/api/silkpay-webhook',
-        // 👇 YAHAN APNA REDIRECT URL DAALEIN 👇
+        // 👇 AAPKA NETLIFY REDIRECT URL 👇
         returnUrl: 'https://serverhtml.netlify.app/'
       })
     });
@@ -43,11 +45,13 @@ app.post('/api/create-order', async (req, res) => {
   }
 });
 
+// SilkPay webhook receive karne ka endpoint
 app.post('/api/silkpay-webhook', (req, res) => {
   console.log('Webhook received:', req.body);
   res.status(200).send('OK');
 });
 
+// Payment success page (agar kabhi zaroorat pade)
 app.get('/payment-success', (req, res) => {
   res.sendFile(path.join(__dirname, 'success.html'));
 });
