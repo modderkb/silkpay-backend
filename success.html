@@ -16,16 +16,33 @@
 <body>
   <div class="card">
     <h1>✓ Payment Received</h1>
-    <p>Aapka payment successfully receive ho gaya hai.<br>Membership activate ho rahi hai...</p>
-    <a href="https://serverhtml.netlify.app/?paid=true" class="btn">Go to Website</a>
+    <p>Aapka payment successfully receive ho gaya hai.<br>500 Coins add ho rahe hain...</p>
+    <a href="/predict" class="btn">Go to Predict</a>
   </div>
-  <script>
-    // 1. LocalStorage me save karo
-    localStorage.setItem('paymentDone', 'true');
-    // 2. 2 second baad URL param ke saath Netlify par bhejo
-    setTimeout(() => {
-      window.location.href = 'https://serverhtml.netlify.app/?paid=true';
-    }, 2000);
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBMY5a4iTzcP-dUOGR4J4Q1_PVS-BXYYLw",
+      authDomain: "lord-x-2f6d8.firebaseapp.com",
+      databaseURL: "https://lord-x-2f6d8-default-rtdb.firebaseio.com",
+      projectId: "lord-x-2f6d8",
+      storageBucket: "lord-x-2f6d8.appspot.com",
+      messagingSenderId: "621018871322",
+      appId: "1:621018871322:android:87d689999e7ae2337943a3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const userKey = localStorage.getItem('userKey');
+    if (userKey) {
+      update(ref(db, 'keys/' + userKey), { coins: 500 })
+        .then(()=> console.log('Coins 500 ho gaye'))
+        .catch(err=> console.error(err));
+    }
+    setTimeout(()=>{ window.location.href = '/predict'; }, 2000);
   </script>
 </body>
 </html>
