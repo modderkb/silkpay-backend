@@ -25,7 +25,7 @@ app.post('/api/create-order', async (req, res) => {
       },
       body: JSON.stringify({
         merchantOrderNo: merchantOrderNo,
-        amount: '10.00',
+        amount: '100.00',
         currency: 'INR',
         notifyUrl: process.env.BACKEND_URL + '/api/silkpay-webhook',
         // 👇 AAPKA NETLIFY REDIRECT URL 👇
