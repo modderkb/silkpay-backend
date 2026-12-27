@@ -35,7 +35,17 @@
   <div class="card">
     <h1>✓ Payment Received</h1>
     <p>Aapka payment successfully receive ho gaya hai.<br>Membership activate ho rahi hai...</p>
-    <a href="/" class="btn">Go to Home</a>
+    <a href="https://serverhtml.netlify.app/" class="btn">Go to Website</a>
   </div>
+
+  <script>
+    // Payment success flag save karein
+    localStorage.setItem('paymentDone', 'true');
+    
+    // 2 second baad automatically Netlify par bhej dein
+    setTimeout(() => {
+      window.location.href = 'https://serverhtml.netlify.app/';
+    }, 2000);
+  </script>
 </body>
 </html>
