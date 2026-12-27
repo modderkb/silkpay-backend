@@ -107,10 +107,8 @@
     <p><span>✓</span> Secure payment verification</p>
   </div>
 
-  <!-- Button -->
   <button id="payBtn" class="btn">ACTIVATE HACK</button>
   
-  <!-- Error Message Box -->
   <div id="errorMsg" class="error-msg"></div>
 
   <div class="footer-text">
@@ -119,27 +117,24 @@
 </div>
 
 <script>
-  // Aapka Render Backend URL
-  const BACKEND_URL = 'https://silkpay-backend.onrender.com';
+  // Ab frontend aur backend same domain par hain, isliye empty string
+  const BACKEND_URL = '';
 
   const payBtn = document.getElementById('payBtn');
   const errorMsg = document.getElementById('errorMsg');
 
   payBtn.addEventListener('click', async () => {
-    // 1. Show Loading on Button
     payBtn.disabled = true;
     payBtn.innerHTML = '<span class="loader"></span> CONNECTING TO GATEWAY...';
     errorMsg.style.display = 'none';
 
     try {
-      // 2. Call Backend to create order
       const res = await fetch(`${BACKEND_URL}/api/create-order`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ amount: 499 })
       });
 
-      // 3. Parse JSON safely
       const text = await res.text();
       let data;
       try {
@@ -152,23 +147,18 @@
         throw new Error(data.error || 'Failed to create order');
       }
 
-      // 4. Get Payment Link from SilkPay (backend maps cashierUrl -> payment_url)
       const paymentLink = data.payment_url || data.cashierUrl || data.qr_code;
       
       if (!paymentLink) {
         throw new Error('No payment link received from gateway.');
       }
 
-      // 5. Redirect directly to the SilkPay cashier page!
       payBtn.innerHTML = '<span class="loader"></span> REDIRECTING...';
       window.location.href = paymentLink;
 
     } catch (error) {
-      // Show Error if something fails
       errorMsg.textContent = error.message;
       errorMsg.style.display = 'block';
-      
-      // Reset Button
       payBtn.disabled = false;
       payBtn.textContent = 'ACTIVATE HACK';
     }
