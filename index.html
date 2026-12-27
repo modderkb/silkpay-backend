@@ -4,12 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>X TRADER AI - Payment Gateway</title>
-  <script>
-    // Agar paid hai to seedha Netlify
-    if (localStorage.getItem('paymentDone') === 'true') {
-      window.location.replace('https://serverhtml.netlify.app/');
-    }
-  </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@300;400;600&display=swap');
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,7 +29,7 @@
 <body>
 <div class="card">
   <div class="logo">X TRADER AI</div>
-  <div class="subtitle">Secure Membership Activation</div>
+  <div class="subtitle">Add 500 Coins</div>
   <div class="amount-label">ACTIVATION FEE</div>
   <div class="amount">₹499</div>
   <div class="features">
@@ -43,7 +37,7 @@
     <p><span>✓</span> Unique order for every request</p>
     <p><span>✓</span> Secure payment verification</p>
   </div>
-  <button id="payBtn" class="btn">ACTIVATE HACK</button>
+  <button id="payBtn" class="btn">ADD COINS NOW</button>
   <div id="errorMsg" class="error-msg"></div>
   <div class="footer-text">Payment status is confirmed directly with the payment gateway.<br>Do not close this page until verification is complete.</div>
 </div>
@@ -64,22 +58,19 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ amount: 499 })
       });
-
       const text = await res.text();
       let data;
       try { data = JSON.parse(text); } catch (e) { throw new Error("Server error. Please try again."); }
-
       if (!res.ok || !data.success) throw new Error(data.error || 'Failed to create order');
       const paymentLink = data.payment_url || data.cashierUrl || data.qr_code;
       if (!paymentLink) throw new Error('No payment link received from gateway.');
-
       payBtn.innerHTML = '<span class="loader"></span> REDIRECTING...';
       window.location.href = paymentLink;
     } catch (error) {
       errorMsg.textContent = error.message;
       errorMsg.style.display = 'block';
       payBtn.disabled = false;
-      payBtn.textContent = 'ACTIVATE HACK';
+      payBtn.textContent = 'ADD COINS NOW';
     }
   });
 </script>
