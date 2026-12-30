@@ -1,357 +1,150 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X TRADER AI - Activation</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@300;400;600&display=swap');
 
-<title>X TRADER AI LOGIN</title>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { 
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top left, #1a0b2e, #05050a);
+      color: #ffffff;
+      display: flex; justify-content: center; align-items: center; 
+      min-height: 100vh; padding: 20px; 
+    }
 
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    .card { 
+      background: rgba(15, 23, 42, 0.85); 
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      padding: 40px 25px; 
+      border-radius: 20px; 
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6); 
+      text-align: center; 
+      max-width: 400px; width: 100%; 
+    }
 
-<style>
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 26px; font-weight: 700;
+      color: #22d3ee;
+      text-shadow: 0 0 15px rgba(34, 211, 238, 0.6);
+      margin-bottom: 5px;
+      letter-spacing: 2px;
+    }
 
-:root {
-  --bg:#050816;
-  --primary:#7c3aed;
-  --secondary:#00e5ff;
-  --pink:#ff3cac;
-  --green:#6cff32;
-  --soft:#9aa4b2;
-}
+    .subtitle {
+      font-size: 11px; color: #94a3b8; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 30px;
+    }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+    .amount-label { font-size: 14px; color: #cbd5e1; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
+    
+    .amount { 
+      font-family: 'Orbitron', sans-serif;
+      font-size: 52px; font-weight: bold; 
+      color: #4ade80;
+      text-shadow: 0 0 25px rgba(74, 222, 128, 0.4);
+      margin-bottom: 30px;
+    }
 
-html {
-  min-height:100%;
-  overflow-y:auto;
-}
+    .features {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: left;
+      margin-bottom: 30px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .features p { font-size: 13px; color: #e2e8f0; margin-bottom: 12px; display: flex; align-items: center; }
+    .features p:last-child { margin-bottom: 0; }
+    .features span { color: #4ade80; margin-right: 10px; font-weight: bold; font-size: 16px; }
 
-body {
-  min-height:100vh;
-  min-height:100dvh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  overflow-x:hidden;
-  overflow-y:auto;
-  padding:10px;
-  font-family:Inter,sans-serif;
-  background:
-  radial-gradient(circle at top left,#27104a 0%,transparent 35%),
-  radial-gradient(circle at bottom right,#001f3f 0%,transparent 40%),
-  var(--bg);
-  color:white;
-}
+    .btn { 
+      background: linear-gradient(90deg, #9333ea, #ec4899);
+      color: #fff; border: none; padding: 16px; 
+      font-size: 15px; font-weight: 600; border-radius: 10px; cursor: pointer; 
+      width: 100%; transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px;
+      box-shadow: 0 5px 15px rgba(236, 72, 153, 0.3);
+      display: flex; justify-content: center; align-items: center;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(236, 72, 153, 0.5); }
+    .btn:disabled { background: #334155; box-shadow: none; cursor: not-allowed; transform: none; color: #94a3b8; }
 
-.phone {
-  width:min(390px,95vw);
-  height:min(820px,95dvh);
-  min-height:400px;
-  background:rgba(12,16,28,.95);
-  border-radius:34px;
-  border:1px solid rgba(255,255,255,.08);
-  backdrop-filter:blur(18px);
-  box-shadow:
-  0 0 50px rgba(124,58,237,.35),
-  inset 0 0 40px rgba(255,255,255,.03);
-  overflow:hidden;
-  position:relative;
-  flex-shrink:0;
-}
+    .footer-text { font-size: 11px; color: #64748b; margin-top: 25px; line-height: 1.5; }
 
-.punch {
-  position:absolute;
-  top:12px;
-  left:50%;
-  transform:translateX(-50%);
-  width:130px;
-  height:28px;
-  border-radius:20px;
-  background:#0a0f1f;
-  z-index:5;
-}
+    .error-msg { 
+      color: #f87171; font-size: 13px; margin-top: 15px; 
+      background: rgba(248, 113, 113, 0.1); padding: 10px; border-radius: 8px;
+      border: 1px solid rgba(248, 113, 113, 0.2); display: none; 
+    }
 
-.camera {
-  position:absolute;
-  top:20px;
-  left:50%;
-  transform:translateX(-50%);
-  width:12px;
-  height:12px;
-  border-radius:50%;
-  background:linear-gradient(135deg,#00e5ff,#7c3aed);
-  box-shadow:0 0 10px #00e5ff;
-  z-index:6;
-}
-
-.screen {
-  position:absolute;
-  inset:55px 14px 14px;
-  border-radius:26px;
-  overflow-y:auto;
-  overflow-x:hidden;
-  -webkit-overflow-scrolling:touch;
-  overscroll-behavior-y:contain;
-  scrollbar-width:thin;
-  scrollbar-color:#7c3aed #111827;
-  background:linear-gradient(180deg,#111827,#0a0f1c);
-  padding:26px 22px;
-}
-
-.screen::-webkit-scrollbar { width:5px; }
-.screen::-webkit-scrollbar-track { background:#111827; }
-.screen::-webkit-scrollbar-thumb { background:linear-gradient(#7c3aed,#00e5ff); border-radius:10px; }
-
-.logo-box {
-  width:85px;
-  height:85px;
-  border-radius:24px;
-  margin:auto;
-  background:linear-gradient(135deg,var(--primary),var(--secondary),var(--pink));
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  box-shadow:0 0 35px rgba(124,58,237,.5);
-  animation:float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%,100% { transform:translateY(0px); }
-  50% { transform:translateY(-8px); }
-}
-
-.logo-box span {
-  font-family:Orbitron;
-  font-size:30px;
-  font-weight:800;
-}
-
-.title {
-  margin-top:22px;
-  text-align:center;
-  font-family:Orbitron;
-  font-size:24px;
-  font-weight:800;
-  background:linear-gradient(90deg,var(--secondary),var(--pink));
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-
-.subtitle {
-  text-align:center;
-  margin-top:8px;
-  color:var(--soft);
-  font-size:13px;
-}
-
-.card {
-  margin-top:30px;
-  padding:22px;
-  border-radius:24px;
-  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));
-  border:1px solid rgba(255,255,255,.05);
-}
-
-label {
-  display:block;
-  margin-bottom:8px;
-  font-size:13px;
-  color:#c9d1e8;
-}
-
-.input {
-  height:56px;
-  border-radius:16px;
-  display:flex;
-  align-items:center;
-  padding:0 18px;
-  background:#0c1325;
-  border:1px solid rgba(255,255,255,.05);
-  transition:.25s;
-}
-
-.input:focus-within {
-  border-color:var(--secondary);
-  box-shadow:0 0 15px rgba(0,229,255,.25);
-}
-
-.input input {
-  width:100%;
-  border:none;
-  outline:none;
-  background:transparent;
-  color:white;
-  font-size:15px;
-}
-
-.input input::placeholder { color:#7682a2; }
-
-.btn {
-  width:100%;
-  height:54px;
-  border:none;
-  border-radius:18px;
-  cursor:pointer;
-  font-weight:800;
-  font-size:14px;
-  margin-top:16px;
-  transition:.25s;
-}
-
-.btn:hover { transform:translateY(-2px) scale(1.02); }
-.btn:disabled { opacity:.6; cursor:not-allowed; transform:none; }
-
-.primary {
-  color:white;
-  background:linear-gradient(135deg,var(--primary),var(--pink));
-  box-shadow:0 0 24px rgba(255,60,172,.35);
-}
-
-.success-card {
-  display:none;
-  margin-top:24px;
-  padding:22px;
-  border-radius:22px;
-  text-align:center;
-  background:linear-gradient(135deg,rgba(108,255,50,.12),rgba(0,229,255,.08));
-  border:1px solid rgba(108,255,50,.25);
-}
-
-.success-card h2 { font-size:20px; margin-bottom:10px; color:var(--green); }
-.success-card p { color:#c8ffd7; font-size:14px; line-height:1.6; }
-
-.toast {
-  position:absolute;
-  left:50%;
-  transform:translateX(-50%);
-  bottom:22px;
-  min-width:250px;
-  max-width:90%;
-  padding:14px 18px;
-  border-radius:16px;
-  background:#101827;
-  border:1px solid rgba(255,255,255,.08);
-  color:white;
-  text-align:center;
-  display:none;
-  z-index:10;
-}
-
-.toast.error { border-color:#ff3c7c; color:#ffd6e4; }
-
-@media(max-height:550px) {
-  body { align-items:flex-start; }
-  .phone { height:95dvh; }
-}
-
-</style>
-
+    .loader { border: 3px solid rgba(255,255,255,0.3); border-top: 3px solid #fff; border-radius: 50%; width: 18px; height: 18px; animation: spin 0.8s linear infinite; display: inline-block; margin-right: 10px; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  </style>
 </head>
-
 <body>
 
-<div class="phone">
-  <div class="punch"></div>
-  <div class="camera"></div>
-  <div class="screen">
-    <div class="logo-box"><span>X</span></div>
-    <div class="title">X TRADER AI</div>
-    <div class="subtitle">SECURE LOGIN SYSTEM</div>
-    <div class="card">
-      <label>ENTER LICENSE KEY</label>
-      <div class="input">
-        <input id="loginKey" type="text" placeholder="XXXX-XXXX-XXXX" autocomplete="off">
-      </div>
-      <button class="btn primary" id="loginBtn">LOGIN NOW</button>
-      <div class="success-card" id="successCard">
-        <h2>KEY NOT ACTIVATED</h2>
-        <p id="successText">This key is not activated yet.<br><br>Click below to activate 👇</p>
-        <button class="btn primary" id="activateBtn">ACTIVATE</button>
-      </div>
-    </div>
+<div class="card">
+  <div class="logo">X TRADER AI</div>
+  <div class="subtitle">Secure Membership Activation</div>
+
+  <div class="amount-label">ACTIVATION FEE</div>
+  <div class="amount">₹499</div>
+
+  <div class="features">
+    <p><span>✓</span> Fixed payment amount: ₹499</p>
+    <p><span>✓</span> Unique order for every request</p>
+    <p><span>✓</span> Secure payment verification</p>
   </div>
-  <div class="toast" id="toast"></div>
+
+  <button id="payBtn" class="btn">ACTIVATE NOW</button>
+  
+  <div id="errorMsg" class="error-msg"></div>
+
+  <div class="footer-text">
+    Payment status is confirmed directly with the payment gateway.<br>Do not close this page until verification is complete.
+  </div>
 </div>
 
-<!-- FIREBASE -->
-<script type="module">
+<script>
+  const BACKEND_URL = '';
+  const payBtn = document.getElementById('payBtn');
+  const errorMsg = document.getElementById('errorMsg');
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getDatabase, ref, child, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  payBtn.addEventListener('click', async () => {
+    payBtn.disabled = true;
+    payBtn.innerHTML = '<span class="loader"></span> CONNECTING TO GATEWAY...';
+    errorMsg.style.display = 'none';
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBMY5a4iTzcP-dUOGR4J4Q1_PVS-BXYYLw",
-  authDomain: "lord-x-2f6d8.firebaseapp.com",
-  databaseURL: "https://lord-x-2f6d8-default-rtdb.firebaseio.com",
-  projectId: "lord-x-2f6d8",
-  storageBucket: "lord-x-2f6d8.appspot.com",
-  messagingSenderId: "621018871322",
-  appId: "1:621018871322:android:87d689999e7ae2337943a3"
-};
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/create-order`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: 499 })
+      });
 
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
+      const text = await res.text();
+      let data;
+      try { data = JSON.parse(text); } catch (e) { throw new Error("Server error. Please try again."); }
 
-const toast = document.getElementById("toast");
-const successCard = document.getElementById("successCard");
-const loginBtn = document.getElementById("loginBtn");
-const loginKey = document.getElementById("loginKey");
+      if (!res.ok || !data.success) throw new Error(data.error || 'Failed to create order');
+      const paymentLink = data.payment_url || data.cashierUrl || data.qr_code;
+      if (!paymentLink) throw new Error('No payment link received from gateway.');
 
-function showToast(msg, error=false) {
-  toast.innerText = msg;
-  toast.classList.toggle("error", error);
-  toast.style.display = "block";
-  setTimeout(()=>{ toast.style.display = "none"; }, 2500);
-}
+      payBtn.innerHTML = '<span class="loader"></span> REDIRECTING...';
+      window.location.href = paymentLink;
 
-async function login() {
-  const key = loginKey.value.trim();
-  if(!key) { showToast("Please Enter Key", true); return; }
-  loginBtn.innerText = "VERIFYING...";
-  loginBtn.disabled = true;
-
-  try {
-    const snapshot = await get(child(ref(db), "keys/" + key));
-    if(snapshot.exists()) {
-      const data = snapshot.val();
-      localStorage.setItem("userKey", key);
-
-      if(data.activated === true) {
-        showToast("Key Activated");
-        setTimeout(()=>{ window.location.href = "/predict"; }, 1200);
-      } else {
-        successCard.style.display = "block";
-        showToast("Key Not Activated", true);
-      }
-    } else {
-      successCard.style.display = "none";
-      showToast("Invalid License Key", true);
+    } catch (error) {
+      errorMsg.textContent = error.message;
+      errorMsg.style.display = 'block';
+      payBtn.disabled = false;
+      payBtn.textContent = 'ACTIVATE NOW';
     }
-  } catch(err) {
-    console.log(err);
-    showToast("Firebase Connection Error", true);
-  }
-
-  loginBtn.disabled = false;
-  loginBtn.innerText = "LOGIN NOW";
-}
-
-loginBtn.addEventListener("click", login);
-loginKey.addEventListener("keypress", e=>{ if(e.key === "Enter") login(); });
-
-/* ACTIVATE BUTTON -> Root payment page */
-document.getElementById("activateBtn").addEventListener("click", ()=>{
-  const key = loginKey.value.trim();
-  if(key) localStorage.setItem("userKey", key);
-  window.location.href = "/"; // payment page (Cannot GET /payment nahi aayega)
-});
-
+  });
 </script>
-
 </body>
 </html>
