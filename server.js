@@ -7,26 +7,17 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(__dirname));
 
-// 1. Login Page
-app.get('/login', (req, res) => {
-  res.sendFile(path.join(__dirname, 'login.html'));
-});
-
-// 2. Predict Page (Coins + Add Coins)
-app.get('/predict', (req, res) => {
-  res.sendFile(path.join(__dirname, 'predict.html'));
-});
-
-// 3. Payment Page (Dono / aur /payment par kaam karega)
-app.get('/payment', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
-});
-
+// 1. Main Payment Page
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-// 4. Order Create API (SilkPay)
+// 2. Admin Panel (Key Generate + User Approve/Remove)
+app.get('/admin', (req, res) => {
+  res.sendFile(path.join(__dirname, 'admin.html'));
+});
+
+// 3. Order Create API (SilkPay)
 app.post('/api/create-order', async (req, res) => {
   try {
     const merchantOrderNo = 'ORD-' + Date.now();
@@ -39,10 +30,10 @@ app.post('/api/create-order', async (req, res) => {
       },
       body: JSON.stringify({
         merchantOrderNo: merchantOrderNo,
-        amount: '499.00', // Coin add ke liye ₹499 (aap chaho to 100 kar sakte ho)
+        amount: '499.00',
         currency: 'INR',
         notifyUrl: process.env.BACKEND_URL + '/api/silkpay-webhook',
-        returnUrl: 'https://silkpay-backend.onrender.com/payment-success'
+        returnUrl: 'https://silkpay-backend.onrender.com/'
       })
     });
 
@@ -58,15 +49,10 @@ app.post('/api/create-order', async (req, res) => {
   }
 });
 
-// 5. SilkPay Webhook
+// 4. SilkPay Webhook
 app.post('/api/silkpay-webhook', (req, res) => {
   console.log('Webhook received:', req.body);
   res.status(200).send('OK');
-});
-
-// 6. Payment Success Page (Coins 500 update karega)
-app.get('/payment-success', (req, res) => {
-  res.sendFile(path.join(__dirname, 'success.html'));
 });
 
 const PORT = process.env.PORT || 10000;
